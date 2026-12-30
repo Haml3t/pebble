@@ -37,10 +37,9 @@ def build(ctx):
             binaries.append({'platform': p, 'app_elf': app_elf})
 
     ctx.set_group('bundle')
-    ctx.pbl_bundle(binaries=binaries,
-                   js=ctx.path.ant_glob(['src/pkjs/**/*.js',
-                                         'src/pkjs/**/*.json']),
-                   js_entry_file='src/pkjs/index.js')
+    # No JS component: an app with one gets its legacy PebbleKit permission
+    # denied without a prompt, so Glance NP never hears from it.
+    ctx.pbl_bundle(binaries=binaries)
 
 
 def exists(path):
